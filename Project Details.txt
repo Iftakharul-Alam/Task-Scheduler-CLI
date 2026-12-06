@@ -1,0 +1,54 @@
+Task Scheduler CLI
+
+Programming Language: Python 3.10+
+Interface: Command-Line Interface (CLI)
+Database: SQLite
+External Libraries: None required
+
+Software features
+- Task scheduling: Run commands at a specified date and time.
+- Recurring tasks: Schedule jobs hourly, daily, weekly, or at custom intervals.
+- Command execution: Run Python scripts and other approved local commands.
+- Task management: Add, list, enable, disable, and delete scheduled tasks.
+- Manual execution: Run a task immediately without waiting for its schedule.
+- Execution history: Record completion status, timestamps, and exit codes.
+- SQLite storage: Save tasks and execution history between sessions.
+- Retry support: Retry failed jobs with configurable limits.
+- Timeout protection: Stop jobs that exceed their allowed execution time.
+- CSV export: Export task schedules and execution history.
+- Terminal dashboard: View pending, running, completed, and failed tasks.
+- Cross-platform: Designed for Windows, macOS, and Linux.
+
+
+How to install and run
+Step 1: Download and extract the ZIP file.
+Step 2: Open the extracted project folder in VS Code or a terminal.
+Step 3: View the available commands:
+Bash
+python task_scheduler.py --help
+
+Step 4: Create a scheduled task:
+Bash
+python task_scheduler.py add "Daily Backup" "python backup.py" --at 2026-11-14T02:00:00 --every 1440
+
+This schedules backup.py to run daily at approximately 2:00 AM, using your computer's local time. The script must exist and be accessible from the worker's working directory.
+
+Step 5: View scheduled tasks:
+Bash
+python task_scheduler.py list
+
+Step 6: Start the scheduler:
+Bash
+python task_scheduler.py worker
+
+Additional commands
+Action				Command
+Run task immediately		python task_scheduler.py run 1
+Disable task			python task_scheduler.py disable 1
+Enable task			python task_scheduler.py enable 1
+Delete task			python task_scheduler.py delete 1
+View execution history		python task_scheduler.py history
+Export history			python task_scheduler.py export history.csv
+Process due jobs once		python task_scheduler.py once
+
+Note: This is a local, single-worker scheduler. It executes commands you explicitly configure, but it is not yet a production-grade distributed scheduler. Use trusted commands only, and avoid running multiple worker instances against the same database.
